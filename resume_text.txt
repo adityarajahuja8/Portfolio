@@ -1,0 +1,60 @@
+• 
+Aditya Raj Ahuja 
+LinkedIn:  aditya-raj-ahuja                                                                                                    Email: adityarajahuja8@gmail.com 
+GitHub:   adityarajahuja8                                                                                                                      Mobile:  8859920601 
+ 
+SKILLS 
+• Machine Learning Regression, Classification, Clustering 
+• Languages: C++, JavaScript, C, Python, SQL 
+• Frameworks: HTML and CSS, React 
+• Tools/Platforms: MongoDB, MS Excel, Power BI, Matplotlib, Scikit learn, Canva, Figma 
+• Soft Skills: Problem Solving, Cooperative, Adaptability 
+PROJECTS 
+  OffSync – Employee Leave Management System | GitHub | Live                Feb’26 
+• Developed a full -stack HR workflow system enabling employees to request leave, managers to 
+approve/reject applications, and admins to manage users through role -based dashboards.  
+• Implemented secure authentication and role -based authorization with protected routes and middleware to 
+ensure controlled access across all user levels.  
+• Designed scalable RESTful APIs  and structured database models to efficiently handle leave tracking, 
+approval workflows, and real -time status management.  
+Tech: React.js, Tailwind CSS, React Router, Context API, Node.js, Express.js, MongoDB, JWT  
+  EduPredict – Student Performance Intelligence System | GitHub                 Jun’25 
+• Built a full-stack HR workflow system enabling employees to apply for leave, managers to approve/reject 
+requests, and admins to manage users through role -based dashboards.  
+• Implemented secure authentication and authorization with protected routes and backend middleware to 
+ensure controlled access across Admin, Manager, and Employee roles.  
+• Designed structured APIs and database models to handle leave tracking, approval workflows, and real -
+time status management in a scalable architecture.  
+ Tech: Python, Pandas, NumPy, Scikit -Learn, Matplotlib, Machine Learning  
+  Data Analysis: Coffee Chain Sales Performance | GitHub                                                                       Apr’25  
+• Developed a Python-based analytical system to assess coffee chain sales, profit trends, and marketing 
+performance through an interactive dashboard. 
+• Utilized Pandas, NumPy, Matplotlib, and Seaborn to clean and preprocess large datasets, perform statistical 
+and correlation analysis, and generate dynamic visualizations. 
+• Produced an automated, modular insight engine with a menu-driven interface that streamlined data exploration 
+and enhanced decision-making efficiency. 
+Tech: Python, Pandas, NumPy, Matplotlib, Seaborn, EDA 
+ TRAINING 
+  Full Stack Web Development | Certificate                  Jun’25  
+• Completed comprehensive training in full-stack web development using the MERN stack: MongoDB, Express.js, 
+React.js, and Node.js. 
+• Gained hands-on experience in building dynamic and scalable web applications, covering both frontend and 
+backend technologies. 
+• Developed real-world projects, focusing on best practices, efficient coding, problem-solving, and deployment 
+strategies for full-stack apps. 
+CERTIFICATES 
+• Cloud Computing (IIT Kharagpur) | Certificate                                  Jan’25 
+• Software Engineering: Implementation and Testing | Certificate              May’24 
+• Fundamentals of Network Communication | Certificate                Oct’24 
+ACHIEVEMENTS 
+• Secured 4 Stars in Hacker Rank                                                                              Mar’24  
+EDUCATION 
+  Lovely Professional University                                                                                                                 Phagwara, Punjab 
+  Bachelor of Technology - Computer Science and Engineering;  CGPA: 7.8                                    Since Aug’23 
+  Nirmala Convent Sr. Sec. School Haldwani, Uttarakhand 
+  Intermediate;  Percentage: 74%                                                                                                    Apr’22 – Mar’23 
+  Nirmala Convent Sr. Sec. School  Haldwani, Uttarakhand 
+  Matriculation; Percentage: 71%                                                                                                    Apr’21 – Mar’22 
+ 
+ 
+  
