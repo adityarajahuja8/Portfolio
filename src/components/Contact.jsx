@@ -35,13 +35,40 @@ const contactInfo = [
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // For now, just show success
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 3000);
-    setForm({ name: '', email: '', message: '' });
+    setIsSubmitting(true);
+    
+    const formData = new FormData();
+    formData.append("access_key", "738e7482-6e3d-4e96-8b8f-f404a1886432");
+    formData.append("name", form.name);
+    formData.append("email", form.email);
+    formData.append("message", form.message);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 3000);
+        setForm({ name: '', email: '', message: '' });
+      } else {
+        console.error("Error submitting form", data);
+        alert("There was an error sending your message. Please try again.");
+      }
+    } catch (error) {
+      console.error("Error submitting form", error);
+      alert("There was an error sending your message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -159,12 +186,15 @@ export default function Contact() {
 
               <motion.button
                 type="submit"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="btn-primary w-full justify-center"
+                disabled={isSubmitting}
+                whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+                whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+                className="btn-primary w-full justify-center disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {submitted ? (
                   <>✓ Message Sent!</>
+                ) : isSubmitting ? (
+                  <>Sending...</>
                 ) : (
                   <><FaPaperPlane /> Send Message</>
                 )}
