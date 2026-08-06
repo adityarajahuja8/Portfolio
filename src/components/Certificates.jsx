@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaCloud, FaCogs, FaNetworkWired, FaLaptopCode, FaCertificate, FaExternalLinkAlt } from 'react-icons/fa';
+import PopupModal from './PopupModal';
 
 const certificates = [
   {
@@ -7,7 +9,7 @@ const certificates = [
     issuer: 'IIT Kharagpur',
     icon: FaCloud,
     color: 'text-blue-400',
-    link: 'https://archive.nptel.ac.in/content/noc/NOC25/SEM1/Ecertificates/106/noc25-cs11/Course/NPTEL25CS11S143730157304228335.pdf',
+    link: 'https://drive.google.com/file/d/1TYuXGUQSJCzUcm5ZBEa0iU7jRjvv3fGf/view?usp=sharing',
     image: '/certificates/cloud.png',
   },
   {
@@ -15,7 +17,7 @@ const certificates = [
     issuer: 'Online Certification',
     icon: FaCogs,
     color: 'text-green-400',
-    link: 'https://www.coursera.org/account/accomplishments/verify/RZ9NLGA72LFB?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
+    link: 'https://drive.google.com/file/d/1UWON7Am9MZqb1urZ6awC2qDR-RfvDL5m/view?usp=sharing',
     image: '/certificates/software.png',
   },
   {
@@ -34,7 +36,7 @@ const training = [
     detail: 'MERN Stack',
     icon: FaLaptopCode,
     color: 'text-accent',
-    link: 'https://www.cipherschools.com/certificate/preview?id=689f6684ab59d1f6d4952bc4',
+    link: 'https://drive.google.com/file/d/105ke5HeKs0J9SvKv3FvypoVDDlyfVzRJ/view?usp=sharing',
     image: '/certificates/training_cipher.png',
   },
 ];
@@ -50,6 +52,17 @@ const itemVariants = {
 };
 
 export default function Certificates() {
+  const [popupData, setPopupData] = useState({ isOpen: false, title: '', message: '' });
+
+  const handleCardClick = (e, item) => {
+    e.preventDefault();
+    setPopupData({
+      isOpen: true,
+      title: item.title,
+      link: item.link
+    });
+  };
+
   return (
     <section id="certificates" className="relative py-24 bg-section-gradient">
       <div className="absolute top-0 right-0 w-64 h-64 bg-accent-purple/5 rounded-full blur-3xl" />
@@ -85,11 +98,9 @@ export default function Certificates() {
               className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1"
             >
               {training.map((t) => (
-                <motion.a
+                <motion.div
                   key={t.title}
-                  href={t.link || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={(e) => handleCardClick(e, t)}
                   variants={itemVariants}
                   className="glass-card glass-card-hover group flex flex-col overflow-hidden transition-all duration-300 relative cursor-pointer"
                 >
@@ -115,7 +126,7 @@ export default function Certificates() {
                     </p>
                     <p className="text-sm font-medium text-accent mt-2">{t.detail}</p>
                   </div>
-                </motion.a>
+                </motion.div>
               ))}
             </motion.div>
           </div>
@@ -133,11 +144,9 @@ export default function Certificates() {
               className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1"
             >
               {certificates.map((cert) => (
-                <motion.a
+                <motion.div
                   key={cert.title}
-                  href={cert.link || '#'}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={(e) => handleCardClick(e, cert)}
                   variants={itemVariants}
                   className="glass-card glass-card-hover group flex flex-col overflow-hidden transition-all duration-300 relative cursor-pointer"
                 >
@@ -163,12 +172,19 @@ export default function Certificates() {
                     </p>
                     <p className="text-sm text-text-muted mt-2">{cert.issuer}</p>
                   </div>
-                </motion.a>
+                </motion.div>
               ))}
             </motion.div>
           </div>
         </div>
       </div>
+
+      <PopupModal
+        isOpen={popupData.isOpen}
+        onClose={() => setPopupData({ ...popupData, isOpen: false })}
+        title={popupData.title || "Document"}
+        link={popupData.link}
+      />
     </section>
   );
 }

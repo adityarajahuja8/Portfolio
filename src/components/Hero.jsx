@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaRocket, FaFileAlt, FaEnvelope } from 'react-icons/fa';
 import heroVideo from '../assets/hero-video.mp4';
+import PopupModal from './PopupModal';
 
 const roles = [
   'Data Science Student',
@@ -14,6 +15,7 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
+  const [isResumePopupOpen, setIsResumePopupOpen] = useState(false);
 
   useEffect(() => {
     const current = roles[roleIndex];
@@ -138,9 +140,9 @@ export default function Hero() {
               <a href="#projects" className="btn-primary">
                 <FaRocket /> View Projects
               </a>
-              <a href="https://drive.google.com/file/d/1JIFjDfiMpbpf77oG03rubfR5eDId2aYf/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <button onClick={() => setIsResumePopupOpen(true)} className="btn-secondary cursor-pointer">
                 <FaFileAlt /> Resume
-              </a>
+              </button>
               <a href="#contact" className="btn-secondary">
                 <FaEnvelope /> Contact Me
               </a>
@@ -180,6 +182,13 @@ export default function Hero() {
           </motion.div>
         </div>
       </div>
+
+      <PopupModal
+        isOpen={isResumePopupOpen}
+        onClose={() => setIsResumePopupOpen(false)}
+        title="Resume Document"
+        link="https://drive.google.com/file/d/1286BC5mgyipGvO6E_JcS8qdjodJti0VK/view"
+      />
 
       {/* Scroll indicator */}
       <motion.div
